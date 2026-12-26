@@ -1,0 +1,358 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-urdu: "Noto Nastaliq Urdu", "Plus Jakarta Sans", serif;
+    --ease-antigravity: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F4F7F4;
+    color: #1E293B;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #0B1210;
+    color: #F1F5F9;
+  }
+
+  /* Refined Nastaliq Urdu typography & RTL vertical breathing room */
+  html[dir="rtl"],
+  html[dir="rtl"] body {
+    font-family: var(--font-urdu);
+    line-height: 2.05;
+    letter-spacing: 0;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    line-height: 1.95;
+  }
+
+  html[dir="rtl"] p,
+  html[dir="rtl"] li,
+  html[dir="rtl"] label {
+    line-height: 2.1;
+  }
+
+  html[dir="rtl"] button,
+  html[dir="rtl"] a,
+  html[dir="rtl"] select,
+  html[dir="rtl"] input,
+  html[dir="rtl"] textarea {
+    line-height: 1.85;
+  }
+
+  html[dir="rtl"] .font-mono,
+  html[dir="rtl"] .tabular-nums {
+    font-family: var(--font-mono);
+    line-height: 1.4;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   GPU-Accelerated Antigravity Motion Keyframes (transform & opacity only)
+   ============================================================================ */
+
+@keyframes ambient-drift-a {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 5%, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-b {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 3%, 0) scale(1.05);
+  }
+}
+
+@keyframes ambient-drift-c {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.07);
+  }
+}
+
+@keyframes float-idle {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+@keyframes rise-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(0, 92%, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0.75;
+  }
+}
+
+@keyframes orb-ring-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes fab-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.14;
+  }
+}
+
+@keyframes chat-drawer-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translate3d(0, -3.5px, 0);
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   Glassmorphism & Antigravity Elevation Utilities
+   ============================================================================ */
+
+.glass-surface {
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(20, 83, 45, 0.09);
+  box-shadow:
+    0 10px 28px -14px rgba(15, 23, 42, 0.09),
+    0 2px 6px -1px rgba(20, 83, 45, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .glass-surface {
+  background-color: rgba(19, 30, 26, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(34, 197, 94, 0.14);
+  box-shadow:
+    0 14px 34px -16px rgba(0, 0, 0, 0.55),
+    0 2px 10px -2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(34, 197, 94, 0.12);
+}
+
+.glass-chrome {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .glass-chrome {
+  background-color: rgba(19, 30, 26, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-lift {
+  transition:
+    transform 350ms var(--ease-antigravity),
+    box-shadow 350ms var(--ease-antigravity),
+    border-color 350ms var(--ease-antigravity);
+  will-change: transform;
+}
+
+.glass-lift:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(20, 83, 45, 0.22);
+  box-shadow:
+    0 20px 38px -16px rgba(20, 83, 45, 0.18),
+    0 0 0 1px rgba(20, 83, 45, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-lift:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(34, 197, 94, 0.34);
+  box-shadow:
+    0 22px 42px -16px rgba(34, 197, 94, 0.22),
+    0 0 0 1px rgba(34, 197, 94, 0.18),
+    inset 0 1px 0 0 rgba(34, 197, 94, 0.2);
+}
+
+.btn-antigravity {
+  transition:
+    transform 350ms var(--ease-antigravity),
+    box-shadow 350ms var(--ease-antigravity),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-antigravity:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0);
+}
+
+.btn-antigravity:active:not(:disabled) {
+  transform: translate3d(0, 0px, 0) scale(0.985);
+}
+
+/* Entrance & Idle Motion Classes */
+.animate-drift-a {
+  animation: ambient-drift-a 22s ease-in-out infinite;
+}
+
+.animate-drift-b {
+  animation: ambient-drift-b 26s ease-in-out infinite;
+}
+
+.animate-drift-c {
+  animation: ambient-drift-c 20s ease-in-out infinite;
+}
+
+.animate-float-idle {
+  animation: float-idle 6s ease-in-out infinite;
+}
+
+.animate-rise-in {
+  animation: rise-in 480ms var(--ease-antigravity) both;
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 2.6s ease-in-out infinite;
+}
+
+.animate-orb-ring {
+  animation: orb-ring-pulse 2.2s var(--ease-antigravity) infinite;
+}
+
+.animate-fab-breathe {
+  animation: fab-breathe 3.2s ease-in-out infinite;
+}
+
+.animate-chat-drawer {
+  animation: chat-drawer-in 320ms var(--ease-antigravity) both;
+}
+
+.animate-typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+.stagger-1 { animation-delay: 45ms; }
+.stagger-2 { animation-delay: 95ms; }
+.stagger-3 { animation-delay: 145ms; }
+.stagger-4 { animation-delay: 195ms; }
+.stagger-5 { animation-delay: 245ms; }
+.stagger-6 { animation-delay: 295ms; }
+
+/* Respect Reduced Motion Strictly */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .glass-lift:hover,
+  .btn-antigravity:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+/* Dedicated Print Layout for Diagnostic & Fertilizer Reports */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4 portrait;
+  }
+
+  html,
+  html.dark,
+  body,
+  html.dark body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-surface,
+  .glass-surface,
+  .dark .glass-surface {
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: #0F172A !important;
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    transform: none !important;
+    break-inside: avoid;
+  }
+}

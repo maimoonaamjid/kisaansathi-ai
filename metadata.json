@@ -1,0 +1,6 @@
+{
+  "name": "KisaanSathi AI",
+  "description": "Precision agriculture dashboard for farmers and agronomists across Pakistan featuring multimodal AI crop disease diagnosis, regional fertilizer planning, and field scan reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
