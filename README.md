@@ -48,7 +48,7 @@ Smallholder farmers across Pakistan frequently suffer preventable crop losses du
 ---
 
 ## 🚀 Live Links
-- **Live Web App:** *(Paste your published `.run.app` URL here)*
+- **Live Web App:** *[https://kisaansathi-ai.ai.studio/)*
 - **Google AI Studio Project:** *(Paste your public AI Studio share link here)*
 - **GitHub Repository:** [github.com/maimoonaamjid/kisaansathi-ai](https://github.com/maimoonaamjid/kisaansathi-ai)
 
